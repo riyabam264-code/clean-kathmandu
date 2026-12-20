@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Kathmandu | Waste and Recycling Directory</title>
+  <meta name="description" content="A student project listing waste collection and recycling options around Kathmandu, with a focus on Pepsicola and eastern Kathmandu.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#services">Skip to waste services</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Clean Kathmandu home">Clean Kathmandu</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#report">Report a place</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">SDG 11 · Sustainable Cities and Communities</p>
+        <h1 id="hero-title">A cleaner Kathmandu starts with better waste choices.</h1>
+        <p>Find waste collection, recycling and reuse options around Kathmandu. The project gives special attention to Pepsicola and eastern Kathmandu, while also listing nearby Valley services that may be useful.</p>
+        <a class="hero-link" href="#services">Explore waste services <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="images/clean-city.svg" alt="Illustration of Kathmandu houses, a recycling symbol and three separated waste bins." width="620" height="360">
+        <figcaption>Separate waste where possible. Check collection details before handing it over.</figcaption>
+      </figure>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Why this matters (SDG 11: Sustainable Cities and Communities)</h2>
+      <p>Waste does not disappear after it leaves a home or shop. It has to be collected, sorted, transported and processed. When these steps are not clear, recyclable materials can be mixed with other rubbish and waste can be left in public spaces.</p>
+      <p>This project connects that city-wide issue with everyday choices around Pepsicola and Kathmandu. It is a student information directory, not an official municipal service. A listed provider may not cover every street, so call first and confirm the service area, accepted materials, schedule and fee.</p>
+      <div class="fact-row">
+        <div class="fact-number">603 <span>tonnes/day</span></div>
+        <p>A JICA final report estimated that Kathmandu Metropolitan City generated about 603 tonnes of municipal waste per day in 2024. The same report estimated about 510 tonnes/day was collected (around 85%). These are city-wide estimates, not measurements from Pepsicola.</p>
+      </div>
+      <p class="source-line">Source: Japan International Cooperation Agency (JICA), <a href="https://openjicareport.jica.go.jp/pdf/1000052788.pdf" target="_blank" rel="noreferrer">Data Collection Survey on Waste Management in Nepal, Final Report</a>, sections 3.2–3.3.</p>
+      <div class="owner-card">
+        <h3>About the website owner</h3>
+        <p><strong>Riya Kumari Bam</strong> is the owner of Clean Kathmandu, a student project created for Web Technology (BIT60124). The website aims to make waste collection and recycling information easier to find and verify for people in Kathmandu.</p>
+      </div>
+    </section>
+
+    <section class="directory" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Waste collection and recycling services</h2>
+      <p class="intro">Search for a provider, filter by service type or sort by the number of public listing reviews. Review counts are only a directory statistic; they are not a quality score or an endorsement.</p>
+      <div class="controls">
+        <label>Search by name, area or service
+          <input type="search" id="search" placeholder="e.g. Pepsicola, paper, recycling" autocomplete="off">
+        </label>
+        <label>Service category
+          <select id="category"><option value="all">All categories</option></select>
+        </label>
+        <label>Sort by public listing reviews
+          <select id="sort">
+            <option value="desc">Most reviews first</option>
+            <option value="asc">Fewest reviews first</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="favOnly"> Favourites only</label>
+      </div>
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+      <div id="cards" class="cards" aria-live="polite" aria-busy="true"></div>
+      <div class="chart-wrap">
+        <h3>Listings by service category</h3>
+        <p class="muted">This chart counts the records currently visible in the directory.</p>
+        <div id="chart" class="chart" aria-label="Bar chart of visible listings by service category"></div>
+      </div>
+    </section>
+
+    <section class="local-help" aria-labelledby="help-title">
+      <h2 id="help-title">Where should Pepsicola residents ask?</h2>
+      <div class="help-grid">
+        <article class="help-card">
+          <h3>Kageshwori Manohara Municipality</h3>
+          <p>The municipality's official contact page lists its office in Danchhi, Kathmandu.</p>
+          <p><strong>01-4451242</strong> · <strong>01-4450356</strong></p>
+          <a href="https://kageshworimanoharamun.gov.np/en/node/2" target="_blank" rel="noreferrer">Official contact page ↗</a>
+          <small>Ask which ward office handles the exact Pepsicola street and which number should receive a waste collection complaint.</small>
+        </article>
+        <article class="help-card">
+          <h3>Kathmandu Metropolitan City – waste management</h3>
+          <p>KMC publishes a waste-management contact for issues and services within its municipal boundary.</p>
+          <p><strong>01-5342148</strong> · envdept@kathmandu.gov.np</p>
+          <a href="https://kathmandu.gov.np/np/contact" target="_blank" rel="noreferrer">KMC official contact page ↗</a>
+          <small>Use this contact for locations within KMC. Do not assume it covers every part of Pepsicola.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="report" id="report" aria-labelledby="report-title">
+      <h2 id="report-title">Report a waste service or recycling point</h2>
+      <p>Have you visited a place, called a service provider or checked a collection point? Add the information here. New entries are saved only in this browser until you add them to the project files.</p>
+      <form id="reportForm" novalidate>
+        <div class="field"><label for="fName">Place or provider name *</label><input id="fName" name="name" type="text" maxlength="90" required><span class="error" id="eName"></span></div>
+        <div class="field"><label for="fArea">Area or landmark *</label><input id="fArea" name="area" type="text" maxlength="90" placeholder="e.g. Pepsicola, Kathmandu" required><span class="error" id="eArea"></span></div>
+        <div class="field"><label for="fMunicipality">Ward / municipality *</label><input id="fMunicipality" name="municipality" type="text" maxlength="90" placeholder="Confirm from the exact location" required><span class="error" id="eMunicipality"></span></div>
+        <div class="field"><label for="fCategory">Service category *</label><select id="fCategory" name="category" required><option value="">Choose a category</option></select><span class="error" id="eCategory"></span></div>
+        <div class="field"><label for="fPhone">Public contact (optional)</label><input id="fPhone" name="phone" type="tel" maxlength="35" placeholder="Official business number only"><span class="error" id="ePhone"></span></div>
+        <div class="field"><label for="fDistance">Distance from Pepsicola reference point (km, optional)</label><input id="fDistance" name="distanceKm" type="number" min="0" max="100" step="0.1" inputmode="decimal"><span class="error" id="eDistance"></span></div>
+        <div class="field field-wide"><label for="fService">What service or issue did you check? *</label><textarea id="fService" name="service" rows="3" minlength="10" maxlength="300" required></textarea><span class="error" id="eService"></span></div>
+        <div class="field"><label for="fSource">How did you collect the information? *</label><select id="fSource" name="sourceType" required><option value="">Choose one</option><option>Visited in person</option><option>Called the provider</option><option>Asked a resident or worker</option><option>Observed or measured</option><option>Checked an official website</option></select><span class="error" id="eSource"></span></div>
+        <div class="field"><label for="fDate">Date checked *</label><input id="fDate" name="checkedAt" type="date" required><span class="error" id="eDate"></span></div>
+        <div class="field field-wide"><label for="fSourceDetails">Source details *</label><textarea id="fSourceDetails" name="sourceDetails" rows="3" minlength="8" maxlength="250" placeholder="What did you visit, who did you ask, or which official page did you check?" required></textarea><span class="error" id="eSourceDetails"></span></div>
+        <button type="submit">Add record</button>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Clean Kathmandu</strong> · A student project for Web Technology (BIT60124) · SDG 11</p>
+    <p>Public information can change. Contact providers and municipal offices to confirm current services. This website is not an official government platform.</p>
+    <p><a href="sources.md">View sources and fieldwork notes</a></p>
+  </footer>
+</body>
+</html>
